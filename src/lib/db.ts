@@ -1,8 +1,4 @@
 import mongoose from 'mongoose';
-import dns from 'dns';
-
-dns.setDefaultResultOrder('ipv4first');
-dns.setServers(['8.8.8.8', '8.8.4.4', '1.1.1.1']);
 
 interface CachedConnection {
   conn: typeof mongoose | null;
@@ -31,7 +27,6 @@ export async function connectDB() {
   if (!cached.promise) {
     cached.promise = mongoose.connect(uri, {
       bufferCommands: false,
-      family: 4,
     });
   }
 
