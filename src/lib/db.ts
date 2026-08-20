@@ -1,5 +1,8 @@
 import mongoose from 'mongoose';
+import dns from 'dns';
 
+// Force Node.js to use Google's Public DNS to resolve mongodb+srv SRV records
+dns.setServers(['8.8.8.8', '8.8.4.4']);
 interface CachedConnection {
   conn: typeof mongoose | null;
   promise: Promise<typeof mongoose> | null;
